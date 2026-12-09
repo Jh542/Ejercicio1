@@ -1,0 +1,46 @@
+name: Selenium Web Tests (Python)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  selenium-web-tests:
+    runs-on: ubuntu-latest
+
+    env:
+      HEADLESS: "true"
+      BASE_URL: ${{ vars.BASE_URL || 'https://the-internet.herokuapp.com/' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run a single Selenium web test case
+        env:
+          PYTHONPATH: .
+        run: |
+          mkdir -p test-results
+          pytest tests/test_ab_example.py::test_ab_example --junitxml=test-results/junit-results.xml -v
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: selenium-test-results-${{ github.run_number }}
+          path: test-results/
+          retention-days: 3
