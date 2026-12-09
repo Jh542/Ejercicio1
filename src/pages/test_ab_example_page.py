@@ -1,6 +1,6 @@
 from selenium.webdriver.common.by import By
 
-class ABTestingPage:
+class TestABExamplePage:
     #Elementos
     LINK_ABTESTING = (By.LINK_TEXT, "A/B Testing")
     
