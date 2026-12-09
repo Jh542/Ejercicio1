@@ -35,7 +35,7 @@ jobs:
           PYTHONPATH: .
         run: |
           mkdir -p test-results
-          pytest -m test/test_ab_example.py::test_ab_example --junitxml=test-results/junit-results.xml -v
+          pytest --junitxml=test-results/junit-results.xml -v
 
       - name: Upload test results
         if: always()
